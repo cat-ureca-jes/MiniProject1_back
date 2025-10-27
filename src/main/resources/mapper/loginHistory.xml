@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<!DOCTYPE mapper
+  PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+  "https://mybatis.org/dtd/mybatis-3-mapper.dtd">
+  
+<mapper namespace="com.ureca.web.model.dao.LoginHistoryDao">
+
+  <insert id="insertSecurity" parameterType="LoginHistory" >
+    insert into login_history(userId, lastFailedLogin, lastSuccessedLogin, retry, clientIp)
+		values(#{userId}, #{lastFailedLogin}, #{lastSuccessedLogin}, #{retry},#{clientIp})
+  </insert>
+  
+  <update id="updateSecurity" parameterType="LoginHistory">
+		update  login_history set
+		   lastFailedLogin=#{lastFailedLogin}, 
+		   lastSuccessedLogin=#{lastSuccessedLogin},
+		   retry=#{retry}
+		where 
+		   userid=#{userId}
+	</update>	
+	
+	<select id="checkSecurity" parameterType="String" resultType="LoginHistory">
+		select 
+			*			
+		from login_history
+		where userId = #{userId}
+	</select>		
+  
+</mapper>

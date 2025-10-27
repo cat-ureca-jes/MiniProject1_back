@@ -1,0 +1,88 @@
+:root {
+  --lg-magenta: #e6007e;
+  --lg-gradient: linear-gradient(135deg, #e6007e, #ff1a96);
+  --lg-shadow: 0 8px 25px rgba(230, 0, 126, 0.25);
+}
+
+.upid-card {
+  background: #fff;
+  border-radius: 16px;
+  box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+  max-width: 420px;
+  margin: 3rem auto;
+  padding: 2rem;
+  border: 1px solid rgba(230, 0, 126, 0.1);
+  text-align: center;
+}
+
+.upid-card h2 {
+  font-size: 1.6rem;
+  font-weight: 800;
+  margin-bottom: 1.5rem;
+  background: var(--lg-gradient);
+  background-clip: text;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.upid-card .form-group {
+  margin-bottom: 1.2rem;
+  text-align: left;
+}
+
+.upid-card .form-group label {
+  display: block;
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  font-size: 0.95rem;
+  color: #2c3e50;
+}
+
+.upid-card .form-group input {
+  width: 100%;
+  padding: 0.9rem 1rem;
+  border: 2px solid #e5e7eb;
+  border-radius: 10px;
+  font-size: 1rem;
+  background: #fafbfc;
+  transition: all 0.25s ease;
+}
+
+.upid-card .form-group input:focus {
+  border-color: var(--lg-magenta);
+  outline: none;
+  box-shadow: 0 0 0 3px rgba(230, 0, 126, 0.1);
+}
+
+.upid-card .btn-primary {
+  width: 100%;
+  padding: 0.9rem;
+  border: none;
+  border-radius: 12px;
+  background: var(--lg-gradient);
+  color: #fff;
+  font-size: 1rem;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: var(--lg-shadow);
+  transition: all 0.25s ease;
+}
+
+.upid-card .btn-primary:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 35px rgba(230, 0, 126, 0.35);
+}
+
+.upid-card .links {
+  margin-top: 1.5rem;
+  font-size: 0.9rem;
+  color: #555;
+}
+.upid-card .links a {
+  color: var(--lg-magenta);
+  font-weight: 600;
+  text-decoration: none;
+}
+.upid-card .links a:hover {
+  text-decoration: underline;
+}

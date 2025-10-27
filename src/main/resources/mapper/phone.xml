@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE mapper PUBLIC "-//mybatis.org//DTD Mapper 3.0//EN"
+        "http://mybatis.org/dtd/mybatis-3-mapper.dtd">
+<mapper namespace="com.ureca.web.model.dao.PhoneDao">    
+
+    <!-- PhoneDetailDto 결과를 위한 resultMap -->
+    <resultMap id="phoneDetailDtoResultMap" type="com.ureca.web.model.dto.PhoneDetailDto">
+        <id property="no" column="phone_no"/>
+        <result property="title" column="phone_title"/>
+        <result property="price" column="phone_price"/>
+        <result property="img" column="phone_img"/>
+        
+        
+        <!-- offers 컬렉션을 위한 association 또는 collection 매핑 -->
+        <collection property="offers" ofType="com.ureca.web.model.dto.PhoneDetailDto$ApplicableOffer"
+                    javaType="java.util.ArrayList" >
+            <id property="planId" column="plan_id"/>
+            <result property="planName" column="plan_name"/>
+            <result property="monthlyFee" column="monthly_fee"/>
+            <result property="dataAllowance" column="data_allowance"/>
+            <result property="talkAllowance" column="talk_allowance"/>
+            <result property="smsAllowance" column="sms_allowance"/>
+            <result property="contractPeriod" column="contract_period"/>
+            <result property="planDescription" column="plan_description"/>
+
+            <result property="promoId" column="promo_id"/>
+            <result property="promoName" column="promo_name"/>
+            <result property="promoType" column="promo_type"/>
+            <result property="discountValue" column="discount_value"/>
+            <result property="discountRate" column="discount_rate"/>
+            <result property="promoDescription" column="promo_description"/>
+            <result property="promoStartDate" column="promo_start_date"/>
+            <result property="promoEndDate" column="promo_end_date"/>
+
+            <result property="monthlyDiscountAmount" column="monthly_discount_amount"/>
+            <result property="deviceDiscountAmount" column="device_discount_amount"/>
+            <result property="offerApplicableStartDate" column="offer_applicable_start_date"/>
+            <result property="offerApplicableEndDate" column="offer_applicable_end_date"/>
+        </collection>
+    </resultMap>
+
+    <select id="getPhones" resultType="Phone">
+        SELECT * FROM phone limit 6;
+    </select>
+
+    <select id="selectPhoneDetailWithOffers" resultMap="phoneDetailDtoResultMap">
+        SELECT
+            p.no AS phone_no,
+            p.title AS phone_title,
+            p.price AS phone_price,
+            p.img AS phone_img,           
+            
+            pl.plan_id,
+            pl.plan_name,
+            pl.monthly_fee,
+            pl.data_allowance,
+            pl.talk_allowance,
+            pl.sms_allowance,
+            pl.contract_period,
+            pl.description AS plan_description,
+            
+            prom.promo_id,
+            prom.promo_name,
+            prom.promo_type,
+            prom.discount_value,
+            prom.discount_rate,
+            prom.description AS promo_description,
+            prom.start_date AS promo_start_date,
+            prom.end_date AS promo_end_date,
+            
+            ppp.monthly_discount_amount,
+            ppp.device_discount_amount,
+            ppp.applicable_start_date AS offer_applicable_start_date,
+            ppp.applicable_end_date AS offer_applicable_end_date
+        FROM
+            phone p
+		        LEFT JOIN  phone_plan_promotion ppp 
+		            	ON p.no = ppp.phone_no
+			        LEFT JOIN  plan pl 
+			        		ON ppp.plan_id = pl.plan_id
+				        LEFT JOIN  promotion prom 
+				        	ON ppp.promo_id = prom.promo_id
+        WHERE
+            p.no = #{no}
+            AND (ppp.is_active = TRUE OR ppp.is_active IS NULL)
+            AND (ppp.applicable_end_date IS NULL OR ppp.applicable_end_date >= CURDATE())
+        ORDER BY
+            pl.monthly_fee ASC, ppp.promo_id ASC;
+    </select>
+
+</mapper>

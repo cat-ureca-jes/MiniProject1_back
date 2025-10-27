@@ -1,0 +1,157 @@
+/* Modernized styling for LG U+ clone
+   - Replace your existing index.css with this file (index.modern.css)
+   - Uses CSS variables, subtle gradients, improved spacing, and modern UI touches
+*/
+:root{
+  --bg: #f7f8fb;
+  --card: #ffffff;
+  --muted: #667085;
+  --accent: #0066cc; /* primary accent (change to brand color if needed) */
+  --accent-2: #7c9cff;
+  --glass: rgba(255,255,255,0.6);
+  --shadow-lg: 0 10px 30px rgba(18, 38, 63, 0.08);
+  --shadow-sm: 0 6px 18px rgba(18, 38, 63, 0.06);
+  --radius: 12px;
+  --radius-sm: 8px;
+  --max-width: 1140px;
+}
+
+/* Global reset & typography */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', 'Malgun Gothic', '맑은 고딕', sans-serif;
+  background: linear-gradient(180deg, var(--bg) 0%, #ffffff 100%);
+  color:#0f1724;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  line-height:1.6;
+}
+.container{max-width:var(--max-width)}
+
+/* Header / Navbar */
+header.navbar{
+  background:transparent;
+  padding:1rem 0;
+}
+.navbar-brand img{height:34px; display:block}
+.navbar-nav .nav-link{
+  color:var(--muted) !important;
+  font-weight:600;
+  padding:0.5rem 0.75rem;
+  border-radius:8px;
+  transition: all .18s ease;
+}
+.navbar-nav .nav-link:hover{
+  color:var(--accent) !important;
+  background: rgba(124,156,255,0.08);
+  transform: translateY(-2px);
+  text-decoration:none;
+}
+.navbar-toggler{border:0}
+.navbar .dropdown-menu{
+  border-radius:10px;
+  box-shadow:var(--shadow-lg);
+  padding:.6rem;
+  border:0;
+}
+.dropdown-header{font-weight:700; color:#0b1220}
+.dropdown-item{border-radius:6px}
+.dropdown-item:hover{background:rgba(0,102,204,0.06)}
+
+/* Hero / Jumbotron modernized */
+.jumbotron{
+  background: linear-gradient(135deg, rgba(124,156,255,0.12), rgba(0,102,204,0.04));
+  padding:3.5rem 2rem;
+  border-radius:18px;
+  box-shadow:var(--shadow-lg);
+  margin-top:1rem;
+}
+.jumbotron .display-4{
+  font-size:2.2rem;
+  margin-bottom:.5rem;
+  color:#071035;
+  letter-spacing:-0.02em;
+}
+.jumbotron .lead{color:var(--muted); font-size:1.05rem}
+.jumbotron .btn-primary{
+  padding:.75rem 1.25rem;
+  border-radius:12px;
+  font-weight:700;
+  box-shadow:0 8px 20px rgba(6,85,200,0.12);
+  transition: transform .16s ease, box-shadow .16s ease;
+  background:linear-gradient(90deg,var(--accent), var(--accent-2));
+  border: none;
+}
+.jumbotron .btn-primary:hover{transform: translateY(-3px); box-shadow:0 14px 30px rgba(6,85,200,0.16)}
+
+/* Event card */
+.event-section .card{
+  border-radius:14px;
+  overflow:hidden;
+  border:0;
+  box-shadow:var(--shadow-sm);
+}
+.event-section .card-body{padding:2rem}
+.event-section .card-title{
+  color:#071035;
+  font-weight:800;
+  font-size:1.25rem;
+}
+.event-section .card-text{color:var(--muted)}
+.event-section .btn-info{
+  background:transparent; color:var(--accent); border:2px solid rgba(0,102,204,0.12); padding:.6rem 1rem; border-radius:10px; font-weight:700;
+}
+.event-section .btn-info:hover{background:rgba(0,102,204,0.06)}
+
+/* Feature tiles */
+.feature-section h2{font-weight:800; color:#071035}
+.feature-section .p-3{
+  background:linear-gradient(180deg, rgba(255,255,255,0.6), rgba(245,247,252,0.6));
+  border-radius:14px;
+  transition: transform .22s cubic-bezier(.2,.9,.2,1), box-shadow .22s;
+  box-shadow: 0 6px 18px rgba(18, 38, 63, 0.04);
+}
+.feature-section .p-3:hover{transform: translateY(-8px); box-shadow:var(--shadow-lg)}
+.feature-section h3{font-size:1.05rem; font-weight:700}
+.feature-section p{color:var(--muted)}
+.feature-section .btn-outline-primary{
+  padding:.5rem .9rem;
+  border-radius:10px;
+  border:1.5px solid rgba(0,102,204,0.14);
+  color:var(--accent);
+  font-weight:700;
+}
+.feature-section .btn-outline-primary:hover{background:linear-gradient(90deg,var(--accent), var(--accent-2)); color:#fff; border-color:transparent}
+
+/* Utilities */
+.text-center{ text-align:center }
+.mt-3{margin-top:1rem}
+.mb-4{margin-bottom:1rem}
+
+/* Footer */
+footer{
+  background: #06122a; color:rgba(255,255,255,0.78); padding:2.25rem 0; margin-top:3rem; border-top-left-radius:18px; border-top-right-radius:18px;
+}
+footer p{margin:0; color:rgba(255,255,255,0.8)}
+footer a{color:rgba(255,255,255,0.62); text-decoration:none}
+footer a:hover{color:#fff; text-decoration:underline}
+
+/* Responsive tweaks */
+@media (max-width: 767px){
+  .jumbotron{padding:2rem}
+  .jumbotron .display-4{font-size:1.6rem}
+  .navbar-brand img{height:30px}
+}
+
+/* Minor helper to make images crisp */
+img{max-width:100%; height:auto; display:block}
+
+/* Accessibility focus styles */
+a:focus, button:focus, .nav-link:focus{outline:2px solid rgba(124,156,255,0.25); outline-offset:3px; border-radius:6px}
+
+/* Notes:
+ - Change --accent to #ff00ff if you want to keep the existing magenta brand color, but the current blue palette looks more modern and neutral.
+ - If you'd like, I can also: change fonts to a paid webfont, add an icon set, or produce an updated index.html with structure improvements.
+*/
